@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | BIKE WORLD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="navbar" id="mainNavbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-logo-icon"><i class="fa-solid fa-motorcycle"></i></div>
+          <span>BIKE <em>WORLD</em></span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="bikes.html" class="nav-link">Explore Bikes</a>
+          <a href="index.html#categoriesSection" class="nav-link">Categories</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="contact.html" class="nav-link">Contact Us</a>
+        </nav>
+        <div class="nav-actions" id="authNavArea"></div>
+      </div>
+    </header>
+
+    <main class="auth-page">
+      <div class="auth-split-shell">
+        <div class="auth-showcase-copy">
+          <div class="section-eyebrow">Join The Community</div>
+          <h1>
+            START YOUR <span class="text-accent">JOURNEY</span>
+          </h1>
+          <p>
+            Create your free BIKE WORLD rider account to inspect full engineering specifications,
+            compare superbikes and streetfighters, and reach our showroom desk directly.
+          </p>
+          <div class="auth-perks">
+            <div class="auth-perk-item">
+              <i class="fa-solid fa-motorcycle"></i>
+              <span>Curated machines across KTM, Yamaha, Kawasaki, Ducati &amp; more</span>
+            </div>
+            <div class="auth-perk-item">
+              <i class="fa-solid fa-lock"></i>
+              <span>Encrypted registration saved directly in MongoDB Atlas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div style="text-align: center;">
+            <a href="index.html" class="brand-logo" style="justify-content: center; margin-bottom: 10px;">
+              <div class="brand-logo-icon"><i class="fa-solid fa-motorcycle"></i></div>
+              <span>BIKE <em>WORLD</em></span>
+            </a>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Join the BIKE WORLD showroom community
+            </p>
+          </div>
+
+          <div class="auth-tabs">
+            <a href="login.html" class="auth-tab">Login</a>
+            <a href="register.html" class="auth-tab active">Register</a>
+          </div>
+
+          <div id="authAlert" class="hidden"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label" for="registerName">Rider Name</label>
+              <input
+                type="text"
+                id="registerName"
+                class="form-control"
+                placeholder="Alex Mercer"
+              />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label" for="registerEmail">Email Address</label>
+              <input
+                type="email"
+                id="registerEmail"
+                class="form-control"
+                placeholder="alex@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label" for="registerPassword">Password</label>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="registerPassword"
+                  class="form-control"
+                  placeholder="Minimum 6 characters"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password-btn"
+                  data-target="registerPassword"
+                  aria-label="Show or hide password"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 22px;">
+              <label class="form-label" for="registerConfirmPassword">Confirm Password</label>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="registerConfirmPassword"
+                  class="form-control"
+                  placeholder="Re-enter password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password-btn"
+                  data-target="registerConfirmPassword"
+                  aria-label="Show or hide confirm password"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-full">
+              <i class="fa-solid fa-user-plus"></i> Register Account
+            </button>
+          </form>
+
+          <div style="text-align: center; margin-top: 18px; font-size: 0.9rem; color: var(--text-secondary);">
+            Already registered?
+            <a href="login.html" style="color: var(--accent-bright); font-weight: 600;">Sign in here</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

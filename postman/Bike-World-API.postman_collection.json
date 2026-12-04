@@ -1,0 +1,317 @@
+{
+  "info": {
+    "name": "BIKE WORLD API Collection",
+    "_postman_id": "b1ce0001-7777-4000-8000-b1ce00010001",
+    "description": "Complete REST API collection for the BIKE WORLD motorcycle showroom platform (Auth, Bikes CRUD & Search, Contact Messages).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "jwtToken",
+      "value": "PASTE_YOUR_JWT_TOKEN_HERE",
+      "type": "string"
+    },
+    {
+      "key": "bikeId",
+      "value": "PASTE_A_VALID_MONGODB_BIKE_ID",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. User Registration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rohan Verma\",\n  \"email\": \"rohan@example.com\",\n  \"password\": \"RideFast@2026\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "register"]
+        },
+        "description": "Registers a new rider account in MongoDB with bcrypt-hashed password and returns a JWT token."
+      },
+      "response": [
+        {
+          "name": "201 Created - Registration Success",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Registration successful! Welcome to BIKE WORLD.\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n  \"user\": {\n    \"id\": \"67a1b2c3d4e5f60012345678\",\n    \"name\": \"Rohan Verma\",\n    \"email\": \"rohan@example.com\",\n    \"role\": \"user\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. User Login (Admin or Rider)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.token) {",
+              "  pm.collectionVariables.set('jwtToken', json.token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@bikeworld.com\",\n  \"password\": \"Admin@123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "login"]
+        },
+        "description": "Logs in an existing user (seeded admin: admin@bikeworld.com / Admin@123) and automatically stores the JWT token into collection variable {{jwtToken}}."
+      },
+      "response": [
+        {
+          "name": "200 OK - Login Success",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Login successful! Welcome back.\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n  \"user\": {\n    \"id\": \"67a1b2c3d4e5f60012345679\",\n    \"name\": \"Bike World Admin\",\n    \"email\": \"admin@bikeworld.com\",\n    \"role\": \"admin\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Get All Bikes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && Array.isArray(json.data) && json.data.length > 0) {",
+              "  pm.collectionVariables.set('bikeId', json.data[0]._id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/bikes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "bikes"]
+        },
+        "description": "Fetches all motorcycles stored in MongoDB. Supports optional query params: brand, category, minCC, maxCC, minPrice, maxPrice, sort."
+      },
+      "response": [
+        {
+          "name": "200 OK - All Bikes",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"count\": 18,\n  \"data\": [\n    {\n      \"_id\": \"67a1b2c3d4e5f60098765432\",\n      \"name\": \"KTM RC 390\",\n      \"brand\": \"KTM\",\n      \"model\": \"RC 390 GP Edition\",\n      \"year\": 2025,\n      \"price\": 322000,\n      \"category\": \"Sports Bikes\",\n      \"engineCC\": 373,\n      \"mileage\": \"26 kmpl\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. Get Bike By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/bikes/{{bikeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "bikes", "{{bikeId}}"]
+        },
+        "description": "Fetches complete specifications for a single motorcycle by its MongoDB _id along with similarBikes."
+      },
+      "response": [
+        {
+          "name": "200 OK - Single Bike Details",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"67a1b2c3d4e5f60098765432\",\n    \"name\": \"KTM RC 390\",\n    \"brand\": \"KTM\",\n    \"model\": \"RC 390 GP Edition\",\n    \"year\": 2025,\n    \"price\": 322000,\n    \"category\": \"Sports Bikes\",\n    \"engineCC\": 373,\n    \"power\": \"43.5 PS @ 9,000 rpm\",\n    \"torque\": \"37 Nm @ 7,000 rpm\"\n  },\n  \"similarBikes\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. Search Bikes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/bikes/search?q=Ninja&brand=Kawasaki&minCC=500&sort=price_asc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "bikes", "search"],
+          "query": [
+            { "key": "q", "value": "Ninja" },
+            { "key": "brand", "value": "Kawasaki" },
+            { "key": "minCC", "value": "500" },
+            { "key": "sort", "value": "price_asc" }
+          ]
+        },
+        "description": "Searches motorcycles by keyword (q) and optional filters (brand, category, minCC, maxCC, minPrice, maxPrice, sort)."
+      },
+      "response": [
+        {
+          "name": "200 OK - Search Results",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"query\": \"Ninja\",\n  \"count\": 1,\n  \"data\": [\n    {\n      \"name\": \"Kawasaki Ninja ZX-10R\",\n      \"brand\": \"Kawasaki\",\n      \"engineCC\": 998,\n      \"price\": 1679000\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Add New Bike (Admin Only)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Kawasaki Ninja 650\",\n  \"brand\": \"Kawasaki\",\n  \"model\": \"Ninja 650 MY25\",\n  \"year\": 2025,\n  \"price\": 716000,\n  \"image\": \"images/kawasaki-zx10r.jpg\",\n  \"images\": [\"images/kawasaki-zx10r.jpg\"],\n  \"category\": \"Sports Bikes\",\n  \"engineCC\": 649,\n  \"engineType\": \"Parallel Twin, 4-Stroke, DOHC, 8-Valve\",\n  \"cylinders\": 2,\n  \"power\": \"68 PS @ 8,000 rpm\",\n  \"torque\": \"64 Nm @ 6,700 rpm\",\n  \"coolingSystem\": \"Liquid Cooled\",\n  \"fuelSystem\": \"Digital Fuel Injection (36 mm x 2)\",\n  \"compressionRatio\": \"10.8:1\",\n  \"mileage\": \"22 kmpl\",\n  \"topSpeed\": \"210 km/h\",\n  \"acceleration\": \"0-100 km/h in ~4.1 sec\",\n  \"transmission\": \"6-Speed Manual with Assist & Slipper Clutch\",\n  \"gears\": 6,\n  \"fuelTankCapacity\": \"15 Litres\",\n  \"kerbWeight\": \"196 kg\",\n  \"seatHeight\": \"790 mm\",\n  \"groundClearance\": \"130 mm\",\n  \"wheelbase\": \"1410 mm\",\n  \"frontBrake\": \"Dual 300 mm Petal Discs\",\n  \"rearBrake\": \"220 mm Single Petal Disc\",\n  \"abs\": \"Dual-Channel ABS\",\n  \"frontSuspension\": \"41 mm Telescopic Fork\",\n  \"rearSuspension\": \"Horizontal Back-Link with Preload Adjustability\",\n  \"frontTyre\": \"120/70ZR17M/C\",\n  \"rearTyre\": \"160/60ZR17M/C\",\n  \"features\": [\"4.3-inch TFT Colour Display\", \"KTRC Traction Control\", \"LED Twin Headlamps\"],\n  \"pros\": [\"Friendly ergonomics for sport-touring\", \"Strong mid-range twin-cylinder torque\"],\n  \"cons\": [\"Conventional telescopic front forks instead of USD\"],\n  \"description\": \"A balanced middleweight parallel-twin sportbike built for both spirited canyon rides and daily commuting.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/bikes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "bikes"]
+        },
+        "description": "Adds a new motorcycle to MongoDB. Requires an Admin JWT Bearer token."
+      },
+      "response": [
+        {
+          "name": "201 Created - Bike Added",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Kawasaki Ninja 650 added successfully.\",\n  \"data\": {\n    \"_id\": \"67a1b2c3d4e5f600abcdef12\",\n    \"name\": \"Kawasaki Ninja 650\",\n    \"brand\": \"Kawasaki\",\n    \"price\": 716000\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. Update Bike Details (Admin Only)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 328000,\n  \"mileage\": \"27 kmpl\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/bikes/{{bikeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "bikes", "{{bikeId}}"]
+        },
+        "description": "Updates fields of an existing motorcycle by ID. Requires Admin JWT Bearer token."
+      },
+      "response": [
+        {
+          "name": "200 OK - Bike Updated",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"KTM RC 390 updated successfully.\",\n  \"data\": {\n    \"_id\": \"67a1b2c3d4e5f60098765432\",\n    \"name\": \"KTM RC 390\",\n    \"price\": 328000,\n    \"mileage\": \"27 kmpl\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "8. Delete Bike (Admin Only)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/bikes/{{bikeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "bikes", "{{bikeId}}"]
+        },
+        "description": "Deletes a motorcycle by ID from MongoDB. Requires Admin JWT Bearer token."
+      },
+      "response": [
+        {
+          "name": "200 OK - Bike Deleted",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Kawasaki Ninja 650 deleted successfully.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "9. Submit Contact Form",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ananya Sharma\",\n  \"email\": \"ananya@example.com\",\n  \"subject\": \"Test ride inquiry for Royal Enfield Himalayan 450\",\n  \"message\": \"Hi Bike World team, could you confirm the seat height adjustment options for the Himalayan 450?\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contact",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contact"]
+        },
+        "description": "Saves a contact inquiry in the ContactMessages MongoDB collection."
+      },
+      "response": [
+        {
+          "name": "201 Created - Contact Saved",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Thank you for reaching out! Your message has been received by our showroom team.\",\n  \"data\": {\n    \"_id\": \"67a1b2c3d4e5f60077778888\",\n    \"name\": \"Ananya Sharma\",\n    \"email\": \"ananya@example.com\",\n    \"subject\": \"Test ride inquiry for Royal Enfield Himalayan 450\",\n    \"status\": \"new\"\n  }\n}"
+        }
+      ]
+    }
+  ]
+}

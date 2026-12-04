@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | BIKE WORLD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="navbar" id="mainNavbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-logo-icon"><i class="fa-solid fa-motorcycle"></i></div>
+          <span>BIKE <em>WORLD</em></span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="bikes.html" class="nav-link">Explore Bikes</a>
+          <a href="index.html#categoriesSection" class="nav-link">Categories</a>
+          <a href="about.html" class="nav-link active">About Us</a>
+          <a href="contact.html" class="nav-link">Contact Us</a>
+        </nav>
+        <div class="nav-actions" id="authNavArea"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner page-banner-cinematic">
+        <div class="page-banner-bg">
+          <img
+            src="images/ktm-rc390.jpg"
+            alt="About Bike World Showroom"
+            onerror="this.onerror=null;this.src='images/bike-fallback.jpg';"
+          />
+        </div>
+        <div class="container">
+          <div class="section-eyebrow">Our Story &amp; Passion</div>
+          <h1 class="section-title">About <span class="text-accent">Bike World</span></h1>
+          <p class="section-subtitle">
+            Built by riders and engineers to bring transparent specifications, international showroom
+            aesthetics, and effortless motorcycle discovery together.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="about-grid" style="margin-bottom: 42px;">
+            <div class="spec-card reveal" style="padding: 32px;">
+              <div class="feature-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+              <h2 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 12px;">
+                About BIKE WORLD
+              </h2>
+              <p style="color: var(--text-secondary); line-height: 1.8;">
+                BIKE WORLD is a modern digital motorcycle showroom created for enthusiasts, daily
+                commuters, track-day addicts, and adventure tourers. From agile 155 cc street
+                machines to 215 PS Italian superbikes, we organize comprehensive engineering specs,
+                dimensions, braking hardware, and real-world pros and cons in a clean, fast experience.
+              </p>
+            </div>
+
+            <div class="spec-card reveal" style="padding: 32px;">
+              <div class="feature-icon"><i class="fa-solid fa-bullseye"></i></div>
+              <h2 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 12px;">
+                Our Mission
+              </h2>
+              <p style="color: var(--text-secondary); line-height: 1.8;">
+                Our mission is to empower every rider to find their perfect motorcycle without
+                confusing spec sheets or cluttered websites. Every bike on BIKE WORLD is backed by
+                structured MongoDB data so you can search, filter by budget or engine CC, and inspect
+                every technical detail effortlessly.
+              </p>
+            </div>
+
+            <div class="spec-card reveal" style="padding: 32px;">
+              <div class="feature-icon"><i class="fa-solid fa-eye"></i></div>
+              <h2 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 12px;">
+                Our Vision
+              </h2>
+              <p style="color: var(--text-secondary); line-height: 1.8;">
+                We envision a connected rider ecosystem where discovering your next motorcycle feels
+                like walking into a flagship luxury showroom—combining crisp visuals, transparent
+                Indian pricing, and reliable engineering benchmarks across every major brand.
+              </p>
+            </div>
+
+            <div class="spec-card reveal" style="padding: 32px;">
+              <div class="feature-icon"><i class="fa-solid fa-award"></i></div>
+              <h2 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 12px;">
+                Why Choose BIKE WORLD?
+              </h2>
+              <ul class="list-items" style="padding: 0; margin-top: 8px;">
+                <li><i class="fa-solid fa-check-circle pros-icon"></i><span>11 top brands &amp; 6 riding disciplines under one roof</span></li>
+                <li><i class="fa-solid fa-check-circle pros-icon"></i><span>30+ technical specification points for every single model</span></li>
+                <li><i class="fa-solid fa-check-circle pros-icon"></i><span>Dynamic search, CC range, price, and category filtering</span></li>
+                <li><i class="fa-solid fa-check-circle pros-icon"></i><span>Direct showroom inquiry &amp; responsive mobile experience</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            class="spec-card reveal"
+            style="padding: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;"
+          >
+            <div>
+              <h2 style="font-family: var(--font-display); font-size: 1.9rem;">
+                Have a Question About Any Motorcycle?
+              </h2>
+              <p style="color: var(--text-secondary); margin-top: 6px;">
+                Reach out to our showroom specialists directly via our Contact Us page.
+              </p>
+            </div>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+              <a href="bikes.html" class="btn btn-outline">Explore Collection</a>
+              <a href="contact.html" class="btn btn-primary">
+                Contact Us <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand-logo" style="margin-bottom: 14px;">
+              <div class="brand-logo-icon"><i class="fa-solid fa-motorcycle"></i></div>
+              <span>BIKE <em>WORLD</em></span>
+            </a>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; max-width: 320px;">
+              Passionate about two wheels, precision engineering, and helping riders choose wisely.
+            </p>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <div class="footer-links">
+              <a href="index.html">Home</a>
+              <a href="bikes.html">Explore Bikes</a>
+              <a href="about.html">About Us</a>
+              <a href="contact.html">Contact Us</a>
+            </div>
+          </div>
+          <div>
+            <h4>Categories</h4>
+            <div class="footer-links">
+              <a href="bikes.html?category=Sports%20Bikes">Sports Bikes</a>
+              <a href="bikes.html?category=Super%20Bikes">Super Bikes</a>
+              <a href="bikes.html?category=Naked%20Bikes">Naked Bikes</a>
+              <a href="bikes.html?category=Cruiser%20Bikes">Cruiser Bikes</a>
+            </div>
+          </div>
+          <div>
+            <h4>Showroom Desk</h4>
+            <div class="footer-links dynamic-footer-contact">
+              <a href="contact.html">Contact Support</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 BIKE WORLD. All rights reserved.</span>
+          <span>Driven by Passion</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

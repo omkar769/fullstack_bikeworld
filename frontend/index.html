@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BIKE WORLD | Find Your Perfect Ride</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Glassmorphism Sticky Navigation -->
+    <header class="navbar navbar-transparent" id="mainNavbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-logo-icon"><i class="fa-solid fa-motorcycle"></i></div>
+          <span>BIKE <em>WORLD</em></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="bikes.html" class="nav-link">Explore Bikes</a>
+          <a href="#categoriesSection" class="nav-link">Categories</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="contact.html" class="nav-link">Contact Us</a>
+        </nav>
+
+        <div class="nav-actions" id="authNavArea">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Full-Width Cinematic Hero Section -->
+      <section class="hero">
+        <div class="hero-bg-media">
+          <img
+            src="images/hero-superbike.jpg"
+            alt="Carbon Superbike in Dark Showroom"
+            onerror="this.onerror=null;this.src='images/bike-fallback.jpg';"
+          />
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-glow"></div>
+
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span>2026 International Motorcycle Showroom</span>
+              </div>
+
+              <h1 class="hero-title">
+                FIND YOUR <span>PERFECT RIDE</span>
+              </h1>
+
+              <p class="hero-subtitle">
+                Explore the world of powerful motorcycles. Discover performance, technology and your
+                dream machine.
+              </p>
+
+              <div class="hero-cta-group">
+                <a href="bikes.html" class="btn btn-primary">
+                  EXPLORE MOTORCYCLES <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#featuredSection" class="btn btn-outline">
+                  <i class="fa-solid fa-compass"></i> DISCOVER MORE
+                </a>
+              </div>
+
+              <div class="hero-stats">
+                <div class="hero-stat-item">
+                  <div class="hero-stat-num" data-count="11" data-suffix="+">11<span>+</span></div>
+                  <div class="hero-stat-label">Global Brands</div>
+                </div>
+                <div class="hero-stat-item">
+                  <div class="hero-stat-num" id="statTotalBikes" data-count="21" data-suffix="+">21<span>+</span></div>
+                  <div class="hero-stat-label">Showroom Bikes</div>
+                </div>
+                <div class="hero-stat-item">
+                  <div class="hero-stat-num" data-count="6">6</div>
+                  <div class="hero-stat-label">Riding Classes</div>
+                </div>
+                <div class="hero-stat-item">
+                  <div class="hero-stat-num" data-count="30" data-suffix="+">30<span>+</span></div>
+                  <div class="hero-stat-label">Verified Specs</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-spotlight-card">
+              <div class="hero-spotlight-label">
+                <i class="fa-solid fa-bolt"></i> Flagship Telemetry
+              </div>
+              <div class="hero-spotlight-title">Italian &amp; Track Icons</div>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);">
+                Inspect live engine curves, braking hardware, kerb weights, and real-world pros &amp;
+                cons straight from MongoDB Atlas.
+              </p>
+              <div class="hero-spotlight-metrics">
+                <div>
+                  <strong>215 PS</strong>
+                  <span>Peak Output</span>
+                </div>
+                <div>
+                  <strong>299+</strong>
+                  <span>Top km/h</span>
+                </div>
+                <div>
+                  <strong>100%</strong>
+                  <span>Live Specs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#featuredSection" class="scroll-indicator" aria-label="Scroll to Featured Motorcycles">
+          <div class="scroll-indicator-mouse">
+            <div class="scroll-indicator-dot"></div>
+          </div>
+          <span>Scroll</span>
+        </a>
+      </section>
+
+      <!-- A. Featured Motorcycles (4 Attractive Cards from MongoDB) -->
+      <section class="section" id="featuredSection">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <div class="section-eyebrow">Showroom Highlights</div>
+              <h2 class="section-title">Featured <span class="text-accent">Motorcycles</span></h2>
+              <p class="section-subtitle">
+                Four flagship machines curated from our live MongoDB collection—combining raw power,
+                precision aerodynamics, and cutting-edge rider electronics.
+              </p>
+            </div>
+            <a href="bikes.html" class="btn btn-outline btn-sm">
+              View All Collection <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="bikes-grid bikes-grid-4" id="featuredBikesGrid"></div>
+        </div>
+      </section>
+
+      <!-- B. Explore Categories (Image-Based Category Cards) -->
+      <section class="section section-alt" id="categoriesSection">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <div class="section-eyebrow">Choose Your Discipline</div>
+              <h2 class="section-title">Explore <span class="text-accent">Categories</span></h2>
+              <p class="section-subtitle">
+                From litre-class track weapons and agile streetfighters to transcontinental
+                adventure tourers and timeless cruisers.
+              </p>
+            </div>
+          </div>
+
+          <div class="categories-grid">
+            <a href="bikes.html?category=Sports%20Bikes" class="category-card reveal">
+              <img
+                src="images/ktm-rc390.jpg"
+                alt="Sports Bikes"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='images/bike-fallback.jpg';"
+              />
+              <div class="category-card-content">
+                <div>
+                  <span class="category-tag">Track &amp; Aero</span>
+                  <h3>Sports Bikes</h3>
+                  <p>Razor-sharp fairings &amp; high-revving precision</p>
+                </div>
+                <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </a>
+
+            <a href="bikes.html?category=Super%20Bikes" class="category-card reveal">
+              <img
+                src="images/kawasaki-zx10r.jpg"
+                alt="Super Bikes"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='images/bike-fallback.jpg';"
+              />
+              <div class="category-card-content">
+                <div>
+                  <span class="category-tag">200+ PS Class</span>
+                  <h3>Super Bikes</h3>
+                  <p>Litre-class &amp; 636cc apex predators</p>
+                </div>
+                <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </a>
+
+            <a href="bikes.html?category=Naked%20Bikes" class="category-card reveal">
+              <img
+                src="images/ktm-duke390.jpg"
+                alt="Naked Bikes"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='images/bike-fallback.jpg';"
+              />
+              <div class="category-card-content">
+                <div>
+                  <span class="category-tag">Streetfighters</span>
+                  <h3>Naked Bikes</h3>
+                  <p>Muscular torque &amp; upright urban agility</p>
+                </div>
+                <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </a>
+
+            <a href="bikes.html?category=Adventure%20Bikes" class="category-card reveal">
+              <img
+                src="images/re-himalayan.jpg"
+                alt="Adventure Bikes"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='images/bike-fallback.jpg';"
+              />
+              <div class="category-card-content">
+                <div>
+                  <span class="category-tag">All-Terrain</span>
+                  <h3>Adventure Bikes</h3>
+                  <p>Long-travel suspension for unbeaten trails</p>
+                </div>
+                <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </a>
+
+            <a href="bikes.html?category=Cruiser%20Bikes" class="category-card reveal">
+              <img
+                src="images/re-classic350.jpg"
+                alt="Cruiser Bikes"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='images/bike-fallback.jpg';"
+              />
+              <div class="category-card-content">
+                <div>
+                  <span class="category-tag">Heritage</span>
+                  <h3>Cruiser Bikes</h3>
+                  <p>Iconic metal silhouettes &amp; relaxed torque</p>
+                </div>
+                <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </a>
+
+            <a href="bikes.html?category=Street%20Bikes" class="category-card reveal">
+              <img
+                src="images/honda-cb350.jpg"
+                alt="Street Bikes"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='images/bike-fallback.jpg';"
+              />
+              <div class="category-card-content">
+                <div>
+                  <span class="category-tag">Everyday Thrill</span>
+                  <h3>Street Bikes</h3>
+                  <p>Crisp daily performance &amp; iconic style</p>
+                </div>
+                <div class="category-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. Popular Brands -->
+      <section class="section" id="brandsSection">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <div class="section-eyebrow">Global Manufacturers</div>
+              <h2 class="section-title">Popular <span class="text-accent">Brands</span></h2>
+              <p class="section-subtitle">
+                Click any legendary marque to jump straight into its live MongoDB motorcycle lineup.
+              </p>
+            </div>
+            <a href="bikes.html" class="btn btn-outline btn-sm">
+              Browse All Brands <i class="fa-solid fa-grid-2"></i>
+            </a>
+          </div>
+
+          <div class="brands-grid reveal">
+            <a href="bikes.html?brand=KTM" class="brand-tile">
+              <div class="brand-monogram">KTM</div>
+              <div class="brand-name">KTM</div>
+              <div class="brand-origin">Austria &bull; Ready To Race</div>
+            </a>
+            <a href="bikes.html?brand=Yamaha" class="brand-tile">
+              <div class="brand-monogram">YM</div>
+              <div class="brand-name">Yamaha</div>
+              <div class="brand-origin">Japan &bull; Revs Your Heart</div>
+            </a>
+            <a href="bikes.html?brand=Kawasaki" class="brand-tile">
+              <div class="brand-monogram">KW</div>
+              <div class="brand-name">Kawasaki</div>
+              <div class="brand-origin">Japan &bull; Team Green</div>
+            </a>
+            <a href="bikes.html?brand=Royal%20Enfield" class="brand-tile">
+              <div class="brand-monogram">RE</div>
+              <div class="brand-name">Royal Enfield</div>
+              <div class="brand-origin">India &bull; Pure Motorcycling</div>
+            </a>
+            <a href="bikes.html?brand=Honda" class="brand-tile">
+              <div class="brand-monogram">HD</div>
+              <div class="brand-name">Honda</div>
+              <div class="brand-origin">Japan &bull; Power of Dreams</div>
+            </a>
+            <a href="bikes.html?brand=Bajaj" class="brand-tile">
+              <div class="brand-monogram">BJ</div>
+              <div class="brand-name">Bajaj</div>
+              <div class="brand-origin">India &bull; Pulsar Legacy</div>
+            </a>
+            <a href="bikes.html?brand=TVS" class="brand-tile">
+              <div class="brand-monogram">TVS</div>
+              <div class="brand-name">TVS</div>
+              <div class="brand-origin">India &bull; Track-Bred</div>
+            </a>
+            <a href="bikes.html?brand=Suzuki" class="brand-tile">
+              <div class="brand-monogram">SZ</div>
+              <div class="brand-name">Suzuki</div>
+              <div class="brand-origin">Japan &bull; Way of Life</div>
+            </a>
+            <a href="bikes.html?brand=BMW" class="brand-tile">
+              <div class="brand-monogram">BMW</div>
+              <div class="brand-name">BMW Motorrad</div>
+              <div class="brand-origin">Germany &bull; Make Life A Ride</div>
+            </a>
+            <a href="bikes.html?brand=Ducati" class="brand-tile">
+              <div class="brand-monogram">DC</div>
+              <div class="brand-name">Ducati</div>
+              <div class="brand-origin">Italy &bull; Bologna Bullets</div>
+            </a>
+            <a href="bikes.html?brand=Triumph" class="brand-tile">
+              <div class="brand-monogram">TR</div>
+              <div class="brand-name">Triumph</div>
+              <div class="brand-origin">UK &bull; For The Ride</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Why Bike World? -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <div class="section-eyebrow">The Showroom Standard</div>
+              <h2 class="section-title">Why <span class="text-accent">Bike World?</span></h2>
+              <p class="section-subtitle">
+                Engineered for riders who demand verified telemetry, transparent pricing, and a
+                cinematic buying discovery experience.
+              </p>
+            </div>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-card reveal">
+              <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+              <h3>30+ Telemetry Specs</h3>
+              <p>
+                Deep-dive into compression ratios, torque peaks, Brembo calipers, suspension travel,
+                and kerb weight for every single motorcycle.
+              </p>
+            </div>
+            <div class="feature-card reveal">
+              <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
+              <h3>Live MongoDB Filters</h3>
+              <p>
+                Search by model and filter effortlessly by brand, riding discipline, engine CC, or
+                budget with instant REST API precision.
+              </p>
+            </div>
+            <div class="feature-card reveal">
+              <div class="feature-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+              <h3>Unfiltered Pros &amp; Cons</h3>
+              <p>
+                Real-world ownership highlights and honest trade-offs help you pick the right
+                machine before stepping into a dealership.
+              </p>
+            </div>
+            <div class="feature-card reveal">
+              <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h3>Authenticated Rider Hub</h3>
+              <p>
+                Protected by JWT authentication, bcrypt security, and direct showroom specialist
+                inquiries stored in MongoDB Atlas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- E. Premium Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand-logo" style="margin-bottom: 14px;">
+              <div class="brand-logo-icon"><i class="fa-solid fa-motorcycle"></i></div>
+              <span>BIKE <em>WORLD</em></span>
+            </a>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; max-width: 330px;">
+              A next-generation international motorcycle discovery showroom showcasing 11 iconic
+              global manufacturers and verified engineering telemetry.
+            </p>
+            <div class="footer-socials dynamic-footer-socials hidden" aria-label="Social Media Links"></div>
+          </div>
+
+          <div>
+            <h4>Navigation</h4>
+            <div class="footer-links">
+              <a href="index.html">Home</a>
+              <a href="bikes.html">Explore Bikes</a>
+              <a href="about.html">About Us</a>
+              <a href="contact.html">Contact Us</a>
+              <a href="login.html">Rider Login</a>
+            </div>
+          </div>
+
+          <div>
+            <h4>Categories</h4>
+            <div class="footer-links">
+              <a href="bikes.html?category=Sports%20Bikes">Sports Bikes</a>
+              <a href="bikes.html?category=Super%20Bikes">Super Bikes</a>
+              <a href="bikes.html?category=Naked%20Bikes">Naked Bikes</a>
+              <a href="bikes.html?category=Adventure%20Bikes">Adventure Bikes</a>
+              <a href="bikes.html?category=Cruiser%20Bikes">Cruiser Bikes</a>
+            </div>
+          </div>
+
+          <div>
+            <h4>Showroom Desk</h4>
+            <div class="footer-links dynamic-footer-contact">
+              <a href="contact.html">
+                <i class="fa-solid fa-paper-plane text-accent"></i> Send an Inquiry
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 BIKE WORLD International Showroom. All rights reserved.</span>
+          <span>Powered by Node.js, Express &amp; MongoDB Atlas</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
